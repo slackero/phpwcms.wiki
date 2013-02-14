@@ -11,5 +11,9 @@ Edit _template/config/ckeditor/ckeditor.config.js_ and insert the following conf
 Edit _template/config/ckeditor/ckeditor.config.js_ and insert the following configuration definition:
 `config.contentsCss = 'template/inc_css/frontend.css';`
 
-### 4. Activate configuration
+### 4. Avoid HTML entities
+Edit _template/config/ckeditor/ckeditor.config.js_ and insert the following configuration definition:
+`config.entities = 'false';`
+
+### 5. Activate configuration
 To activate the new configuration, empty browser cache and force browser to refresh.
