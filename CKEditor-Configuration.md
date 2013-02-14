@@ -7,7 +7,7 @@ Edit _template/config/ckeditor/ckeditor.config.js_ and insert the names of all u
 Edit _template/config/ckeditor/ckeditor.config.js_ and insert the following configuration definition:
 `config.format_tags = 'h5;h6;p';`
 
-### 3. Linking the CKEditor to the phpwcms frontend.css (to have the same appearance of the styles like in the front end)
+### 3. Linking the CKEditor to the phpwcms frontend.css (to have the same appearance of the styles same as the front end)
 Edit _template/config/ckeditor/ckeditor.config.js_ and insert the following configuration definition:
 `config.contentsCss = 'template/inc_css/frontend.css';`
 
