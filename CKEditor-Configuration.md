@@ -18,6 +18,10 @@ Edit _template/config/ckeditor/ckeditor.config.js_ and insert the following conf
 Edit _template/config/ckeditor/ckeditor.config.js_ and insert the following configuration definition:  
 `config.entities = false;`
 
+5. **Disable automatic filling of empty blocks.**
+No more non breaking space, eg. `<th></th>` instead of `<th>&nbsp;</th>`
+`config.fillEmptyBlocks = false;`
+
 6. **Force paste as plain text**  
 Whether to force all pasting operations to insert on plain text into the editor, loosing any formatting information possibly available in the source text (defaults to `false`):  
 `config.forcePasteAsPlainText = true;`
