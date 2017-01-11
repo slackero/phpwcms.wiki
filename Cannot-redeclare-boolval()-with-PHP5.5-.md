@@ -1,0 +1,1 @@
+The article has moved to [[Cannot redeclare boolval() with PHP5.5]]
