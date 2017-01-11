@@ -12,5 +12,9 @@ In general there are a maximum of 2 little changes necessary. So keep an eye on 
 ## Some more hints
 
 * Check if there is a special PHP handler setting in your .htaccess in case your website is still not running
-* always switch to PHP version 5.6
+* always switch to PHP version 5.6, if still not working try PHP version 5.5
 * run PHP as CGI/FastCGI/FPM not as Apache module
+
+## phpwcms and PHP 7
+
+There is a [dev branch of phpwcms](https://github.com/slackero/phpwcms/tree/v1.9-dev) on GitHub that is compatible to PHP version 7.x. It's not yet recommend for production but it works. So give it a try.
