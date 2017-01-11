@@ -3,7 +3,7 @@ Resized images in WYSIWYG are no longer rendered
 
 If your PHP version was upgraded to version 5.5 or 5.6 and images in the WYSIWYG editor are no longer rendered check the version of the file `/image_resized.php`. There you might find several GD related functions like `imagepng()`, `imagejpeg()`and `imagegif()`. **Check the second parameter** — if it looks like `($new_img, '', …)` you have to replace `''` by `null`.
 
-Before around line 115 (might not be 1:1 identical to your version):
+**Before**, around line 115 (might not be 1:1 identical to your version):
 ```
 	switch($img_target) {
 		case 'jpg':	imagejpeg($new_img, '', $img_quality);
@@ -28,7 +28,7 @@ Before around line 115 (might not be 1:1 identical to your version):
 
 ```
 
-Change to:
+**Change it to:**
 ```
 	switch($img_target) {
 		case 'jpg':	imagejpeg($new_img, null, $img_quality);
