@@ -1,6 +1,3 @@
-PHP update to version 5.5 or 5.6
-================================
-
 Many users might see their providers disabling the support for PHP versions < 5.5 these days (Jan 2017).
 
 If you might faced by this be relaxed. As far I can tell also most older releases of phpwcms are working very well up to PHP 5.6. My oldest release [phpwcms 1.1-RC1](http://www.phpwcms.org/index.php) is still up with only a few changes (as far I can remember).
