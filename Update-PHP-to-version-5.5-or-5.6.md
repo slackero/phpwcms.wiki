@@ -31,4 +31,4 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_STRICT);
 
 ### phpwcms and PHP 7
 
-There is a [dev branch of phpwcms](https://github.com/slackero/phpwcms/tree/v1.9-dev) on GitHub that is compatible to PHP version 7.x. It's not yet recommend for production but it works. So give it a try.
+There is a [dev branch of phpwcms](https://github.com/slackero/phpwcms/tree/v1.9-php7-dev) on GitHub that is compatible to PHP version 7.x. It's not yet recommend for production but it works. So give it a try.
