@@ -52,9 +52,15 @@ Both paths need PHP 8.2 or newer. See [[Updating PHP]] and [`docs/installation/u
 
 ### Wiki pages
 
-* [[Updating PHP]] — supported PHP versions per branch, migration notes
+These pages apply to current phpwcms releases:
+
+* [[Updating PHP]] — supported PHP versions per branch, and what to watch when moving an installation to a newer PHP
 * [[Reserved aliases]] — aliases that cannot be used for structure levels or articles
 * [[Content Parts]] — content part IDs and names
-* [[CKEditor Configuration]] — adjusting the legacy CKEditor 4 backend editor (default editor in 2.x is TinyMCE 8)
-* [[Cannot redeclare boolval() with PHP5.5]] — *historical*, phpwcms 1.x on PHP 5.5
-* [[WYSIWYG images empty]] — *historical*, phpwcms 1.x on PHP 5.5/5.6
+* [[CKEditor Configuration]] — adjusting the legacy CKEditor 4 backend editor (the default editor in 2.x is TinyMCE 8)
+
+These pages only describe phpwcms 1.x and are kept for legacy installations:
+
+* [[Cannot redeclare boolval() with PHP5.5]] — fatal `boolval()` collision when moving an old installation to PHP 5.5
+* [[WYSIWYG images empty]] — missing editor images after a PHP 5.5/5.6 upgrade
+* [[Update PHP to version 5.5 or 5.6]] — former PHP upgrade page, now a pointer to [[Updating PHP]]
