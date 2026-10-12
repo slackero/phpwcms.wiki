@@ -11,7 +11,16 @@ phpwcms is a fast, flexible and developer-friendly open source CMS and CMS frame
 * **Security policy** — [`SECURITY.md`](https://github.com/slackero/phpwcms/blob/master/SECURITY.md)
 * **PHP requirements** — [`docs/requirements`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/requirements/index.md)
 * **Installing and updating** — [`docs/installation`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md)
-* **Old HowTo wiki snapshot** — [wiki.phpwcms.org](https://wiki.phpwcms.org/)
+
+### Older documentation (phpwcms 1.x)
+
+These community sites predate the documentation that ships with phpwcms 2.x. They still help with legacy 1.x installations, but they do not describe current releases:
+
+* **[docu.phpwcms.org](https://docu.phpwcms.org/)** — German language documentation site, covering phpwcms up to 1.7.x, last updated in 2015
+* **[wiki.phpwcms.org](https://wiki.phpwcms.org/)** — snapshot of the former community HowTo wiki
+* **[yaml.phpwcms.org](https://yaml.phpwcms.org/)** — “yamlit”, step-by-step tutorials for building phpwcms templates on the YAML CSS framework (YAML 3.1 era)
+
+The support forum at **[forum.phpwcms.org](https://forum.phpwcms.org)** is still active and is the place to ask about any phpwcms version.
 
 ### Versions and PHP
 
