@@ -1,3 +1,5 @@
+> **Historical article.** This applies to older phpwcms 1.x releases only. Current branches (`master`, `v1.10-dev`, `v2-dev`, `v1.9-dev`, `phpwcms-legacy`) no longer define `boolval()` themselves, so the collision cannot happen. See [[Updating PHP]] for the PHP versions each branch requires.
+
 You might be confronted by a fatal error message like this one here:  
 **Fatal error: Cannot redeclare boolval() in /include/inc_lib/general.inc.php on line 2533**  
 when upgrading to PHP5.5+ with an older installation of phpwcms.
