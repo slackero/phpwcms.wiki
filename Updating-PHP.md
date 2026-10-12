@@ -16,7 +16,7 @@ If your host is still on PHP 7.4–8.1, stay on the 1.9.x legacy line — 1.12.x
 
 Required PHP extensions are `intl`, `gd`, `iconv`, `mbstring`, `mysqli`, `fileinfo`, `xmlreader`/`libxml`/`dom`/`simplexml`, `openssl`, plus `curl` and `bcmath` for external APIs and payment calculations. ImageMagick and Ghostscript extend the supported image input formats beyond GD.
 
-The full server, database and extension matrix lives in the repository documentation: `docs/requirements/index.md`.
+The full server, database and extension matrix lives in the repository documentation: [`docs/requirements`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/requirements/index.md).
 
 ### Updating an existing installation
 
@@ -25,7 +25,7 @@ The full server, database and extension matrix lives in the repository documenta
 * **phpwcms 2.0.0 and newer** — use the in-app updater: **Admin → System Update** (`phpwcms.php?do=admin&p=18`). It dumps the database, downloads the release, verifies the manifest and runs pending database revisions.
 * **Everything else, including 1.x migrations** — download and run the standalone updater [`setup/upgrade.php`](https://raw.githubusercontent.com/slackero/phpwcms/v2-dev/setup/upgrade.php) (CLI or browser). Upgrades from 1.x without an update manifest need `--allow-unverified`.
 
-Both paths require PHP 8.2 or newer. The detailed walkthrough, including the recommended “upgrade locally, swap folders live” workflow for 1.x → 2.x, is in `docs/installation/updating.md`.
+Both paths require PHP 8.2 or newer. The detailed walkthrough, including the recommended “upgrade locally, swap folders live” workflow for 1.x → 2.x, is in [`docs/installation/updating.md`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md).
 
 ### Historical: phpwcms 1.x on PHP 5.5 / 5.6
 

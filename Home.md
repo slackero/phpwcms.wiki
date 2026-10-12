@@ -1,1 +1,51 @@
-Welcome to the phpwcms wiki!
+Welcome to the **phpwcms** wiki!
+
+phpwcms is a fast, flexible and developer-friendly open source CMS and CMS framework running on PHP and MySQL/MariaDB. These pages collect HowTos that go beyond the manual — the current reference documentation ships inside the repository under [`docs/`](https://github.com/slackero/phpwcms/tree/v2-dev/docs).
+
+### Quick links
+
+* **Website** — [phpwcms.org](https://www.phpwcms.org)
+* **Support forum** — [forum.phpwcms.org](https://forum.phpwcms.org)
+* **Releases** — [github.com/slackero/phpwcms/releases](https://github.com/slackero/phpwcms/releases)
+* **Changelog** — [`CHANGELOG.md`](https://github.com/slackero/phpwcms/blob/master/CHANGELOG.md)
+* **Security policy** — [`SECURITY.md`](https://github.com/slackero/phpwcms/blob/master/SECURITY.md)
+* **PHP requirements** — [`docs/requirements`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/requirements/index.md)
+* **Installing and updating** — [`docs/installation`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md)
+* **Old HowTo wiki snapshot** — [wiki.phpwcms.org](https://wiki.phpwcms.org/)
+
+### Versions and PHP
+
+| phpwcms | GitHub branch | PHP |
+| ------- | ------------- | --- |
+| 2.0.x (development, 2.0.0-beta.1) | [`v2-dev`](https://github.com/slackero/phpwcms/tree/v2-dev) | 8.2 or newer |
+| 1.12.x (stable) | [`master`](https://github.com/slackero/phpwcms/tree/master), [`v1.10-dev`](https://github.com/slackero/phpwcms/tree/v1.10-dev) | 8.2 or newer |
+| 1.9.x (legacy) | [`v1.9-dev`](https://github.com/slackero/phpwcms/tree/v1.9-dev), [`phpwcms-legacy`](https://github.com/slackero/phpwcms/tree/phpwcms-legacy) | 7.4 or newer |
+
+Details, including what to watch when moving an old installation to a newer PHP, are on [[Updating PHP]].
+
+### Installing phpwcms
+
+1. Place the phpwcms files in your web server's document root.
+2. Installing from Git requires the Composer dependencies: `composer install` (PHP 8.2). Release archives already ship `include/vendor/`.
+3. Open `http://your-domain.com/setup/` and follow the setup wizard to configure the database and your administrator account.
+4. Remove or protect the `/setup` folder afterwards, and use the shipped server config as a starting point: `_.htaccess` (Apache), `nginx.conf` (Nginx) or `web.config` (IIS).
+
+Full walkthrough: [`docs/installation`](https://github.com/slackero/phpwcms/tree/v2-dev/docs/installation).
+
+### Updating an existing installation
+
+Back up the database **and** the files (`include/config/conf.inc.php`, `template/`, `filearchive/`, `content/images/`, `content/tmp/`) to a location off the web server before you start.
+
+* phpwcms 2.0.0 and newer: **Admin → System Update** (`phpwcms.php?do=admin&p=18`).
+* Older installations and 1.x migrations: run [`setup/upgrade.php`](https://raw.githubusercontent.com/slackero/phpwcms/v2-dev/setup/upgrade.php) from the command line or in the browser.
+
+Both paths need PHP 8.2 or newer. See [[Updating PHP]] and [`docs/installation/updating.md`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md).
+
+### Wiki pages
+
+* [[Updating PHP]] — supported PHP versions per branch, migration notes
+* [[Reserved aliases]] — aliases that cannot be used for structure levels or articles
+* [[Content Parts]] — content part IDs and names
+* [[CKEditor Configuration]] — adjusting the legacy CKEditor 4 backend editor (default editor in 2.x is TinyMCE 8)
+* [[Cannot redeclare boolval() with PHP5.5]] — *historical*, phpwcms 1.x on PHP 5.5
+* [[WYSIWYG images empty]] — *historical*, phpwcms 1.x on PHP 5.5/5.6
