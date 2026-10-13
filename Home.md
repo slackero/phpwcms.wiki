@@ -69,9 +69,9 @@ Both paths need PHP 8.2 or newer. See [[Updating PHP]] and [`docs/installation/u
 These pages apply to current phpwcms releases:
 
 * [[Updating PHP]] — supported PHP versions per branch, and what to watch when moving an installation to a newer PHP
-* [[Reserved aliases]] — aliases that cannot be used for structure levels or articles
-* [[Content Parts]] — content part IDs and names
-* [[CKEditor Configuration]] — adjusting the legacy CKEditor 4 backend editor (the default editor in 2.x is TinyMCE 8)
+* [[Reserved aliases]] — alias names phpwcms blocks, how a collision is renamed per target type, and how to extend the list
+* [[Content Parts]] — content part IDs and backend labels, how the part stack renders, with a link to the reference page of every type
+* [[CKEditor Configuration]] — adjusting the legacy CKEditor 4 backend editor; phpwcms 2.x ships TinyMCE 8 as the default editor
 
 These pages only describe phpwcms 1.x and are kept for legacy installations:
 
