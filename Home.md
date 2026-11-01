@@ -40,16 +40,25 @@ The support forum at **[forum.phpwcms.org](https://forum.phpwcms.org)** is still
 
 | phpwcms | GitHub branch | PHP |
 | ------- | ------------- | --- |
-| 2.0.x (development, 2.0.0-beta.1) | [`v2-dev`](https://github.com/slackero/phpwcms/tree/v2-dev) | 8.2 or newer |
-| 1.12.x (stable) | [`master`](https://github.com/slackero/phpwcms/tree/master), [`v1.10-dev`](https://github.com/slackero/phpwcms/tree/v1.10-dev) | 8.2 or newer |
-| 1.9.x (legacy) | [`v1.9-dev`](https://github.com/slackero/phpwcms/tree/v1.9-dev), [`phpwcms-legacy`](https://github.com/slackero/phpwcms/tree/phpwcms-legacy) | 7.4 or newer |
+| 2.0.x (beta, 2.0.0-beta.2) | [`v2-dev`](https://github.com/slackero/phpwcms/tree/v2-dev) | 8.4 or newer |
+| 1.12.x (stable, 1.12.5) | [`master`](https://github.com/slackero/phpwcms/tree/master), [`v1.10-dev`](https://github.com/slackero/phpwcms/tree/v1.10-dev) | 8.2 or newer |
+| 1.9.x (legacy, 1.9.51) | [`v1.9-dev`](https://github.com/slackero/phpwcms/tree/v1.9-dev), [`phpwcms-legacy`](https://github.com/slackero/phpwcms/tree/phpwcms-legacy) | 7.4 or newer |
 
 Details, including what to watch when moving an old installation to a newer PHP, are on [[Updating PHP]].
+
+### Recent releases
+
+* **2026-11-01 — [2.0.0-beta.2](https://github.com/slackero/phpwcms/releases/tag/v2.0.0-beta.2)** (prerelease): raises the runtime baseline to **PHP 8.4**, fixes form file size/max persistence, article content part type on form submit, file usage detection in custom fields, and the revision engine.
+* **2026-11-01 — [1.12.5](https://github.com/slackero/phpwcms/releases/tag/v1.12.5)**: the revision engine runs every pending revision instead of only the newest one (an upgrade from 1.9.50 could skip r554 and hide all articles), drops the obsolete `sysvalue_tstamp` column and the `phpwcms_bad_behavior` table, plus dependency updates.
+* **2026-11-01 — [1.9.51](https://github.com/slackero/phpwcms/releases/tag/v1.9.51)**: the same revision engine fix for the PHP 7.4 legacy line, plus dependency updates.
+* **2026-10-03 — [1.12.4](https://github.com/slackero/phpwcms/releases/tag/v1.12.4) / [1.9.50](https://github.com/slackero/phpwcms/releases/tag/v1.9.50) / [2.0.0-beta.1](https://github.com/slackero/phpwcms/releases/tag/v2.0.0-beta.1)**: security releases fixing CVE-2026-110025 (unauthenticated `.phtml` upload leading to remote code execution) together with the 2026-09 audit findings. Run **1.9.51+, 1.12.5+ or 2.0.0-beta.2+** — every older version is affected.
+
+Full history: [`CHANGELOG.md`](https://github.com/slackero/phpwcms/blob/master/CHANGELOG.md) and the [release notes](https://github.com/slackero/phpwcms/releases).
 
 ### Installing phpwcms
 
 1. Place the phpwcms files in your web server's document root.
-2. Installing from Git requires the Composer dependencies: `composer install` (PHP 8.2). Release archives already ship `include/vendor/`.
+2. Installing from Git requires the Composer dependencies: `composer install` (PHP 8.4 for 2.x, PHP 8.2 for 1.12.x). Release archives already ship `include/vendor/`.
 3. Open `http://your-domain.com/setup/` and follow the setup wizard to configure the database and your administrator account.
 4. Remove or protect the `/setup` folder afterwards, and use the shipped server config as a starting point: `_.htaccess` (Apache), `nginx.conf` (Nginx) or `web.config` (IIS).
 
@@ -62,7 +71,7 @@ Back up the database **and** the files (`include/config/conf.inc.php`, `template
 * phpwcms 2.0.0 and newer: **Admin → System Update** (`phpwcms.php?do=admin&p=18`).
 * Older installations and 1.x migrations: run [`setup/upgrade.php`](https://raw.githubusercontent.com/slackero/phpwcms/v2-dev/setup/upgrade.php) from the command line or in the browser.
 
-Both paths need PHP 8.2 or newer. See [[Updating PHP]] and [`docs/installation/updating.md`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md).
+Both paths need PHP 8.4 or newer for 2.x, or PHP 8.2 for 1.12.x. See [[Updating PHP]] and [`docs/installation/updating.md`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md).
 
 ### Wiki pages
 
