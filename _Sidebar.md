@@ -3,6 +3,7 @@
 **Wiki**
 
 * [[Home]]
+* [[Security]]
 * [[Updating PHP]]
 * [[Reserved aliases]]
 * [[Content Parts]]
