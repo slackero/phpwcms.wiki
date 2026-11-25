@@ -40,14 +40,18 @@ The support forum at **[forum.phpwcms.org](https://forum.phpwcms.org)** is still
 
 | phpwcms | GitHub branch | PHP |
 | ------- | ------------- | --- |
-| 2.0.x (beta, 2.0.0-beta.2) | [`v2-dev`](https://github.com/slackero/phpwcms/tree/v2-dev) | 8.4 or newer |
-| 1.12.x (stable, 1.12.5) | [`master`](https://github.com/slackero/phpwcms/tree/master), [`v1.10-dev`](https://github.com/slackero/phpwcms/tree/v1.10-dev) | 8.2 or newer |
-| 1.9.x (legacy, 1.9.51) | [`v1.9-dev`](https://github.com/slackero/phpwcms/tree/v1.9-dev), [`phpwcms-legacy`](https://github.com/slackero/phpwcms/tree/phpwcms-legacy) | 7.4 or newer |
+| 2.0.x (beta, 2.0.0-beta.7) | [`v2-dev`](https://github.com/slackero/phpwcms/tree/v2-dev) | 8.4 or newer |
+| 1.12.x (stable, 1.12.9) | [`master`](https://github.com/slackero/phpwcms/tree/master), [`v1.10-dev`](https://github.com/slackero/phpwcms/tree/v1.10-dev) | 8.2 or newer |
+| 1.9.x (legacy, 1.9.55) | [`v1.9-dev`](https://github.com/slackero/phpwcms/tree/v1.9-dev), [`phpwcms-legacy`](https://github.com/slackero/phpwcms/tree/phpwcms-legacy) | 7.4 or newer |
 
 Details, including what to watch when moving an old installation to a newer PHP, are on [[Updating PHP]].
 
 ### Recent releases
 
+* **2026-11-25 — [2.0.0-beta.7](https://github.com/slackero/phpwcms/releases/tag/v2.0.0-beta.7)** (prerelease): dependency release — `league/commonmark` 2.10.9 (GHSA-jj45-w5cj-2hc8) and TinyMCE 8.11.0. The security fixes of 2.0.0-beta.6 are included.
+* **2026-11-25 — [2.0.0-beta.6](https://github.com/slackero/phpwcms/releases/tag/v2.0.0-beta.6)** (prerelease): ten security fixes (access control, path traversal, XSS, password reset), private storage moved out of the document root (`$phpwcms['storage_path']`, revision `r565`), article ownership enforcement, an installation-specific session cookie and a backend Security Check.
+* **2026-11-25 — [1.12.9](https://github.com/slackero/phpwcms/releases/tag/v1.12.9) / [1.9.55](https://github.com/slackero/phpwcms/releases/tag/v1.9.55)**: the same ten security fixes backported to the stable and legacy lines; revision `r568` shrinks the alias indexes for utf8mb4 installs. Every fixed issue links to its published advisory in the release notes.
+* **2026-11-18 — [2.0.0-beta.5](https://github.com/slackero/phpwcms/releases/tag/v2.0.0-beta.5) / [1.12.8](https://github.com/slackero/phpwcms/releases/tag/v1.12.8) / [1.9.54](https://github.com/slackero/phpwcms/releases/tag/v1.9.54)**: security release for executable form upload file names (GHSA-rjq8-9qhx-wpf6, revision `r563`).
 * **2026-11-01 — [2.0.0-beta.2](https://github.com/slackero/phpwcms/releases/tag/v2.0.0-beta.2)** (prerelease): raises the runtime baseline to **PHP 8.4**, fixes form file size/max persistence, article content part type on form submit, file usage detection in custom fields, and the revision engine.
 * **2026-11-01 — [1.12.5](https://github.com/slackero/phpwcms/releases/tag/v1.12.5)**: the revision engine runs every pending revision instead of only the newest one (an upgrade from 1.9.50 could skip r554 and hide all articles), drops the obsolete `sysvalue_tstamp` column and the `phpwcms_bad_behavior` table, plus dependency updates.
 * **2026-11-01 — [1.9.51](https://github.com/slackero/phpwcms/releases/tag/v1.9.51)**: the same revision engine fix for the PHP 7.4 legacy line, plus dependency updates.
@@ -66,12 +70,12 @@ Full walkthrough: [`docs/installation`](https://github.com/slackero/phpwcms/tree
 
 ### Updating an existing installation
 
-Back up the database **and** the files (`include/config/conf.inc.php`, `template/`, `filearchive/`, `content/images/`, `content/tmp/`) to a location off the web server before you start.
+Back up the database **and** the files (`include/config/conf.inc.php`, `template/`, `filearchive/`, `content/images/`, `<storage_path>/tmp/`) to a location off the web server before you start.
 
 * phpwcms 2.0.0 and newer: **Admin → System Update** (`phpwcms.php?do=admin&p=18`).
 * Older installations and 1.x migrations: run [`setup/upgrade.php`](https://raw.githubusercontent.com/slackero/phpwcms/v2-dev/setup/upgrade.php) from the command line or in the browser.
 
-Both paths need PHP 8.4 or newer for 2.x, or PHP 8.2 for 1.12.x. See [[Updating PHP]] and [`docs/installation/updating.md`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md).
+Both paths need PHP 8.4 or newer for 2.x, or PHP 8.2 for 1.12.x. After the update open **Admin → Security Check** (`phpwcms.php?do=admin&p=20`) and run *Repair safe findings*: the updater skips `content/`, `upload/`, `filearchive/` and `include/config/`, so per-directory protector files are never refreshed by an update. Two more things changed with 2.0.0-beta.6: private storage (`tmp`, `cache`, `log`, `backup`, `form`) now lives below `$phpwcms['storage_path']` outside the document root, and every backend user has to log in once more because the session cookie name changed. See [[Updating PHP]] and [`docs/installation/updating.md`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md).
 
 ### Wiki pages
 

@@ -150,7 +150,7 @@
 </details>
 
 <details>
-<summary>Modules (14)</summary>
+<summary>Modules (13)</summary>
 
 * [Modules](https://github.com/slackero/phpwcms/blob/v2-dev/docs/modules/index.md)
 * [Shop](https://github.com/slackero/phpwcms/blob/v2-dev/docs/modules/01-shop.md)
@@ -164,7 +164,6 @@
 * [Addresses](https://github.com/slackero/phpwcms/blob/v2-dev/docs/modules/09-addresses.md)
 * [SEO Log](https://github.com/slackero/phpwcms/blob/v2-dev/docs/modules/10-seolog.md)
 * [Statistics](https://github.com/slackero/phpwcms/blob/v2-dev/docs/modules/11-statistic.md)
-* [phpwcms modules](https://github.com/slackero/phpwcms/blob/v2-dev/docs/modules/12-module-manager.md)
 * [Glossary](https://github.com/slackero/phpwcms/blob/v2-dev/docs/modules/13-glossary.md)
 
 </details>
