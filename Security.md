@@ -9,6 +9,27 @@ for how to report.
 All published advisories:
 <https://github.com/slackero/phpwcms/security/advisories>
 
+## 2026-11-25 — Security release: 1.12.9, 1.9.55 and 2.0.0-beta.6
+
+Ten advisories published on 2026-11-25, all fixed in these releases:
+
+Affected: 1.9.49 – 1.12.8 and 2.0.0-beta.1 – 2.0.0-beta.5. The fixes are also part of 2.0.0-beta.7.
+
+| Advisory | Issue | Severity |
+|---|---|---|
+| [GHSA-cx22-h9mj-x432](https://github.com/slackero/phpwcms/security/advisories/GHSA-cx22-h9mj-x432) | img/random_image.php: unrestricted access to caller-selected archive images | high |
+| [GHSA-vf78-4qc9-mgj8](https://github.com/slackero/phpwcms/security/advisories/GHSA-vf78-4qc9-mgj8) | img/random_image.php: path traversal reads images outside the application root | high |
+| [GHSA-9wxr-jcrj-j6vc](https://github.com/slackero/phpwcms/security/advisories/GHSA-9wxr-jcrj-j6vc) | img/cmsimage.php: missing frontend grant check exposes restricted images | high |
+| [GHSA-j52f-5994-j8mx](https://github.com/slackero/phpwcms/security/advisories/GHSA-j52f-5994-j8mx) | Glossary template traversal permits local-file disclosure | high |
+| [GHSA-f5cw-xh8w-pvjj](https://github.com/slackero/phpwcms/security/advisories/GHSA-f5cw-xh8w-pvjj) | Timestamp-seeded Content Part 28 password reset enables account takeover | high |
+| [GHSA-vv25-3jh4-fw2p](https://github.com/slackero/phpwcms/security/advisories/GHSA-vv25-3jh4-fw2p) | Private file listing XSS via copyright metadata | high |
+| [GHSA-555f-prgg-6g47](https://github.com/slackero/phpwcms/security/advisories/GHSA-555f-prgg-6g47) | Backend article status toggle permits cross-owner publication | high |
+| [GHSA-p953-wpxf-h7c6](https://github.com/slackero/phpwcms/security/advisories/GHSA-p953-wpxf-h7c6) | Missing per-form authorization in the backend form-results export | high |
+| [GHSA-28j7-mvfw-35pw](https://github.com/slackero/phpwcms/security/advisories/GHSA-28j7-mvfw-35pw) | Authenticated local file disclosure through Content Part 21 | high |
+| [GHSA-f3vf-5639-qg4p](https://github.com/slackero/phpwcms/security/advisories/GHSA-f3vf-5639-qg4p) | Anonymous form upload stores scriptable HTML on the application origin | critical |
+
+Update to **1.9.55**, **1.12.9** or **2.0.0-beta.6** (or newer). See the [release notes](https://github.com/slackero/phpwcms/releases) for the per-release summary.
+
 ## CVE-2026-110025 — Unauthenticated .phtml upload leads to remote code execution (Critical)
 
 Published 2026-10-13 — GHSA-2c7r-324f-fxm4, CWE-434.

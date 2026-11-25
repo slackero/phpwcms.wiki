@@ -81,6 +81,7 @@ Both paths need PHP 8.4 or newer for 2.x, or PHP 8.2 for 1.12.x. After the updat
 
 These pages apply to current phpwcms releases:
 
+* [[Security]] — reporting a vulnerability, plus the published advisories and what each release fixes
 * [[Updating PHP]] — supported PHP versions per branch, and what to watch when moving an installation to a newer PHP
 * [[Reserved aliases]] — alias names phpwcms blocks, how a collision is renamed per target type, and how to extend the list
 * [[Content Parts]] — content part IDs and backend labels, how the part stack renders, with a link to the reference page of every type
