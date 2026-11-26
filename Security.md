@@ -9,6 +9,24 @@ for how to report.
 All published advisories:
 <https://github.com/slackero/phpwcms/security/advisories>
 
+## 2026-11-26 — Security release: 1.9.56, 1.12.10 and 2.0.0-beta.8
+
+Five advisories published on 2026-11-26, all fixed in these releases:
+
+Affected: 1.9.50 – 1.9.55, 1.12.8 – 1.12.9 and 2.0.0-beta.7 and earlier. The chat finding does not exist on the 2.x line (no chat module). Update to **1.9.56**, **1.12.10** or **2.0.0-beta.8**.
+
+| Advisory | Issue | Severity |
+|---|---|---|
+| [GHSA-2gqr-8gmv-2vg4](https://github.com/slackero/phpwcms/security/advisories/GHSA-2gqr-8gmv-2vg4) | Article and content-part titles run script in the administrator's backend origin | high |
+| [GHSA-75qh-mj95-rhq3](https://github.com/slackero/phpwcms/security/advisories/GHSA-75qh-mj95-rhq3) | Profile update SQL injection enables administrator account takeover | high |
+| [GHSA-4f4g-cxrq-vff5](https://github.com/slackero/phpwcms/security/advisories/GHSA-4f4g-cxrq-vff5) | Article-body download template traversal discloses local files | high |
+| [GHSA-6rq2-q6p6-m79v](https://github.com/slackero/phpwcms/security/advisories/GHSA-6rq2-q6p6-m79v) | Stored cross-site scripting through unsanitized RSS feed imports | high |
+| [GHSA-gv2c-9fm8-4v2q](https://github.com/slackero/phpwcms/security/advisories/GHSA-gv2c-9fm8-4v2q) | Stored XSS via user-editable backend username in the global chat | high |
+
+The article-list finding was escaped with HTML entities only, which the browser decodes before an inline handler runs. Inline handler values and `<script>` blocks now use `js_string()`, `js_inline_string()` and `js_tooltip_string()`, which escape at JavaScript level first; `js_singlequote()` is deprecated. The other four fixes identify the profile row by session id, resolve stored download templates through the template path guard, and run imported summaries and chat names through HTMLPurifier or `html()`.
+
+Each release attaches an incremental archive, but the fix is already contained in the full package. See the [release notes](https://github.com/slackero/phpwcms/releases) for the per-release summary.
+
 ## 2026-11-25 — Security release: 1.12.9, 1.9.55 and 2.0.0-beta.6
 
 Ten advisories published on 2026-11-25, all fixed in these releases:
