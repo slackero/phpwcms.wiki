@@ -9,6 +9,23 @@ for how to report.
 All published advisories:
 <https://github.com/slackero/phpwcms/security/advisories>
 
+## 2026-12-07 — Security release: 1.9.57, 1.12.11 and 2.0.0-beta.9
+
+Security release for archive file binding and private image disclosure, with follow-up fixes to three published advisories:
+
+Affected: 1.9.49 – 1.9.56, 1.12.8 – 1.12.10 and 2.0.0-beta.1 – 2.0.0-beta.8. Update to **1.9.57**, **1.12.11** or **2.0.0-beta.9**.
+
+| Advisory | Issue | Severity |
+|---|---|---|
+| [GHSA-h3r6-wcj9-5rx6](https://github.com/slackero/phpwcms/security/advisories/GHSA-h3r6-wcj9-5rx6) | Low-privilege article image binding exposes private archive files | high |
+| [GHSA-9wxr-jcrj-j6vc](https://github.com/slackero/phpwcms/security/advisories/GHSA-9wxr-jcrj-j6vc) | `img/cmsimage.php`: missing frontend grant check exposes restricted images (published fix was incomplete) | high |
+| [GHSA-6rq2-q6p6-m79v](https://github.com/slackero/phpwcms/security/advisories/GHSA-6rq2-q6p6-m79v) | Stored XSS through unsanitized RSS feed imports (published fix was incomplete) | high |
+| [GHSA-x5fx-f274-39p8](https://github.com/slackero/phpwcms/security/advisories/GHSA-x5fx-f274-39p8) | Unauthenticated Host Header Injection poisons password reminder emails (hardening follow-up) | medium |
+
+The article editor accepted a foreign numeric file id for the summary and list image and persisted its hash without checking file visibility; the anonymous renderer then copied the private archive original into the public image cache. Every article, content-part, custom-field, news and shop file binding now uses `phpwcms_file_binding_sql()`, and `get_cached_image()` fails closed unless an active, public, non-restricted record exists. `img/cmsimage.php` now resolves the file record for every 32-character hash, including pre-existing cache names, and sends `Content-Security-Policy: default-src 'none'; sandbox` plus `nosniff` with SVG.
+
+Feed import escapes permalinks and source-link labels and fetches through the shared SSRF guard with per-feed CSPRNG trigger secrets. Form-mailer and system-mail paths reject CR/LF in header values, allowlist the charset and deliver only to the server-configured recipient. No database revision is added; full and incremental archives are attached to each release.
+
 ## 2026-11-26 — Security release: 1.9.56, 1.12.10 and 2.0.0-beta.8
 
 Five advisories published on 2026-11-26, all fixed in these releases:

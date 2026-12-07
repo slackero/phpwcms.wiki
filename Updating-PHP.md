@@ -4,9 +4,9 @@ phpwcms runs on current PHP versions only. This page tells you which PHP version
 
 | phpwcms | GitHub branch | PHP |
 | ------- | ------------- | --- |
-| 2.0.x (current development, 2.0.0-beta.7) | [v2-dev](https://github.com/slackero/phpwcms/tree/v2-dev) | 8.4 or newer |
-| 1.12.x (stable, 1.12.9) | [master](https://github.com/slackero/phpwcms/tree/master), [v1.10-dev](https://github.com/slackero/phpwcms/tree/v1.10-dev) | 8.2 or newer |
-| 1.9.x (legacy, 1.9.55) | [v1.9-dev](https://github.com/slackero/phpwcms/tree/v1.9-dev), [phpwcms-legacy](https://github.com/slackero/phpwcms/tree/phpwcms-legacy) | 7.4 or newer |
+| 2.0.x (current development, 2.0.0-beta.9) | [v2-dev](https://github.com/slackero/phpwcms/tree/v2-dev) | 8.4 or newer |
+| 1.12.x (stable, 1.12.11) | [master](https://github.com/slackero/phpwcms/tree/master), [v1.10-dev](https://github.com/slackero/phpwcms/tree/v1.10-dev) | 8.2 or newer |
+| 1.9.x (legacy, 1.9.57) | [v1.9-dev](https://github.com/slackero/phpwcms/tree/v1.9-dev), [phpwcms-legacy](https://github.com/slackero/phpwcms/tree/phpwcms-legacy) | 7.4 or newer |
 
 PHP 5.x and PHP 7.0–7.3 are not supported by any maintained branch. The experimental `v1.9-php7-dev` branch was merged into the 1.9 line with release 1.9.21 and no longer exists.
 
