@@ -9,6 +9,19 @@ for how to report.
 All published advisories:
 <https://github.com/slackero/phpwcms/security/advisories>
 
+## 2026-12-18 — Security and maintenance release: 1.9.59, 1.12.13 and 2.0.0-beta.11
+
+Dependency security release for all three lines. Affected: 1.9.58 and earlier, 1.12.12 and earlier and 2.0.0-beta.10 and earlier. Update to **1.9.59**, **1.12.13** or **2.0.0-beta.11**.
+
+| Advisory | Issue | Severity / affected |
+|---|---|---|
+| [GHSA-8cx9-2gr4-3qcj](https://github.com/advisories/GHSA-8cx9-2gr4-3qcj) / PKSA-5ggd-r87z-3hk2 | `netcarver/textile` quadratic backtracking in note reference link tag handling | medium; versions ≤4.1.16, fixed in 4.1.19 |
+| [GHSA-jxpx-53gf-mvvw](https://github.com/advisories/GHSA-jxpx-53gf-mvvw) | `guzzlehttp/guzzle` CLI proxy header handling | fixed in Guzzle 7.19.1; shipped as 8.8.1 with PSR-7 3.7.0 (1.12 and 2.0 lines) |
+| CVE-2026-111234 | SimplePie non-http(s) feed URLs could expose files readable by the web server | local vendor backport in SimplePie 1.9.0; no upstream fixed release yet |
+| CVE-2026-142188 | HTMLPurifier `URI.HostBlacklist` host matching is case-sensitive | local vendor backport in HTMLPurifier 4.19.1; no upstream fixed release yet |
+
+The SimplePie and HTMLPurifier backports are covered by `tests/core/test-vendor-security-patches.php` and must be re-applied after `composer update` or a vendor-replacing `composer install`. The 1.9 legacy line has no Guzzle dependency. No database revision is added; full and incremental archives are attached to each release. See the [release notes](https://github.com/slackero/phpwcms/releases) for the complete change list.
+
 ## 2026-12-07 — Security release: 1.9.57, 1.12.11 and 2.0.0-beta.9
 
 Security release for archive file binding and private image disclosure, with follow-up fixes to three published advisories:
