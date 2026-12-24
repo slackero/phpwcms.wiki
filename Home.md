@@ -11,6 +11,7 @@ phpwcms is a fast, flexible and developer-friendly open source CMS and CMS frame
 * **Security policy** — [`SECURITY.md`](https://github.com/slackero/phpwcms/blob/master/SECURITY.md)
 * **PHP requirements** — [`docs/requirements`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/requirements/index.md)
 * **Installing and updating** — [`docs/installation`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md)
+* **Optional PDF export** — [[PDF export]] (mPDF addon, `?print=2`) and [`docs/frontend/page-rendering.md`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/frontend/page-rendering.md)
 
 ### Documentation (phpwcms 2.x)
 

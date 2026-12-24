@@ -10,6 +10,7 @@
 * [[CKEditor Configuration]]
 * [[Cannot redeclare boolval() with PHP5.5]]
 * [[WYSIWYG images empty]]
+* [[PDF export]]
 
 **Documentation (2.x)**
 

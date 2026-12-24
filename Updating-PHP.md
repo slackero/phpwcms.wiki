@@ -14,7 +14,7 @@ If your host is still on PHP 7.4–8.1, stay on the 1.9.x legacy line — 1.12.x
 
 ### Server requirements
 
-Required PHP extensions are `intl`, `gd`, `iconv`, `mbstring`, `mysqli`, `fileinfo`, `xmlreader`/`libxml`/`dom`/`simplexml`, `openssl`, plus `curl` and `bcmath` for external APIs and payment calculations. ImageMagick and Ghostscript extend the supported image input formats beyond GD.
+Required PHP extensions are `intl`, `gd`, `iconv`, `mbstring`, `mysqli`, `fileinfo`, `xmlreader`/`libxml`/`dom`/`simplexml`, `openssl`, `zip`, `zlib`, `ctype`, plus `curl` and `bcmath` for external APIs and payment calculations. ImageMagick and Ghostscript extend the supported image input formats beyond GD.
 
 The full server, database and extension matrix lives in the repository documentation: [`docs/requirements`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/requirements/index.md).
 

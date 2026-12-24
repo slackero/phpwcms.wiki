@@ -1,3 +1,5 @@
+> **Legacy editor.** CKEditor 4 is an optional legacy editor; the default WYSIWYG editor is TinyMCE 8 (see [Backend overview](https://github.com/slackero/phpwcms/blob/v2-dev/docs/backend/01-overview.md)).
+
 # How to adjust the appearance of the CKEditor in the backend of phpwcms without editing the CKEditor core files.
 
 To see all possible options checkt the [CKEditor 4 documentation](http://docs.ckeditor.com/#!/api/CKEDITOR.config).
