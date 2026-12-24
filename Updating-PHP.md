@@ -4,7 +4,7 @@ phpwcms runs on current PHP versions only. This page tells you which PHP version
 
 | phpwcms | GitHub branch | PHP |
 | ------- | ------------- | --- |
-| 2.0.x (current development, 2.0.0-beta.11) | [v2-dev](https://github.com/slackero/phpwcms/tree/v2-dev) | 8.5 or newer |
+| 2.0.x (current development, 2.0.0-beta.12) | [v2-dev](https://github.com/slackero/phpwcms/tree/v2-dev) | 8.5 or newer |
 | 1.12.x (stable, 1.12.13) | [master](https://github.com/slackero/phpwcms/tree/master), [v1.10-dev](https://github.com/slackero/phpwcms/tree/v1.10-dev) | 8.2 or newer |
 | 1.9.x (legacy, 1.9.59) | [v1.9-dev](https://github.com/slackero/phpwcms/tree/v1.9-dev), [phpwcms-legacy](https://github.com/slackero/phpwcms/tree/phpwcms-legacy) | 7.4 or newer |
 
