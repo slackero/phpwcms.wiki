@@ -66,7 +66,7 @@ return [
 
 - `label` is required; optional `labels` and `descriptions` map locales to translated selector labels and descriptions inside the set definition (backend language, base-language fallback, then `label`/`description`); `description` and `default` are optional.
 - `css` and `js` list set-relative paths to existing files. External URLs, absolute paths, traversal and other extensions are rejected; invalid or missing entries are skipped and logged once per request.
-- `legacy` is a physical set in `template/sets/legacy/` with the same `tmpl/` contract and no assets. `template/inc_default/` remains only for the backend dashboard template `startup.php` and as a transition fallback for customized old copies.
+- `legacy` is a physical set in `template/sets/legacy/` with the same `tmpl/` contract and no assets. `template/inc_default/` is removed; the backend dashboard template lives at `template/startup.php`.
 - Sets must not reference `template/lib/` or a CDN; bundle required files under `vendor/` with their licenses.
 
 ### Fallback resolution
@@ -76,7 +76,7 @@ Each content part renderer uses this chain:
 1. Site content part template (`template/inc_cntpart/<type>/<name>.tmpl`).
 2. Active set custom content part template (`template/sets/<set>/custom/cntpart/<type>/<name>.tmpl`).
 3. Active set fallback (`template/sets/<set>/custom/tmpl/<name>.tmpl`, then `template/sets/<set>/tmpl/<name>.tmpl`).
-4. Legacy set fallback (`template/sets/legacy/custom/tmpl/<name>.tmpl`, then old `template/inc_default/`, then `template/sets/legacy/tmpl/<name>.tmpl`).
+4. Legacy set fallback (`template/sets/legacy/custom/tmpl/<name>.tmpl`, then `template/sets/legacy/tmpl/<name>.tmpl`).
 5. Hard-coded renderer fallback.
 
 Print, PDF and newsletter wrapper templates (`print.tmpl`, `pdf.tmpl`, `subscribe.tmpl`, `unsubscribe.tmpl`) are resolved through the active set and legacy set fallback too.
@@ -102,7 +102,7 @@ Migration note: a template that still includes Bootstrap or Bootstrap Icons manu
 
 ## Upgrading
 
-Existing template rows without `set` resolve to `legacy`; no database revision is needed. When legacy templates move from `template/inc_default/*.tmpl` to `template/sets/legacy/tmpl/`, the in-app updater and `setup/upgrade.php` preserve customized old files by copying modified files to `template/sets/legacy/custom/tmpl/<name>.tmpl`; unmodified files are removed. Site customizations in `template/inc_cntpart/` and `template/inc_settings/template_default/` stay in place and win over set files. For manual upgrades, copy customized old `inc_default` templates to `template/sets/legacy/custom/tmpl/` yourself.
+Existing template rows without `set` resolve to `legacy`; no database revision is needed. When legacy templates move from `template/inc_default/*.tmpl` to `template/sets/legacy/tmpl/`, the in-app updater and `setup/upgrade.php` preserve customized old files by copying modified files to `template/sets/legacy/custom/tmpl/<name>.tmpl`; unmodified files are removed. Existing custom target files are not overwritten; conflicting sources stay in `template/inc_default/`. `template/inc_default/startup.php` moved to `template/startup.php`; old copies are removed when the new path ships, and the old `template/inc_default/` directory is removed when empty, including a stale `.htaccess` protector. Site customizations in `template/inc_cntpart/` and `template/inc_settings/template_default/` stay in place and win over set files. For manual upgrades, copy customized old `inc_default` templates to `template/sets/legacy/custom/tmpl/` and move custom dashboard markup to `template/startup.php` yourself.
 
 ## Access protection
 

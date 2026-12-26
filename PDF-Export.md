@@ -35,7 +35,7 @@ Then set `$phpwcms['enable_pdf'] = 1;` in `include/config/conf.inc.php`.
 | ------------- | ------- |
 | `$phpwcms['enable_pdf']` | `1` enables frontend PDF export, `0` disables it. |
 | `$phpwcms['wkhtmltopdf_path']` | Deprecated in v2. If set and executable it is tried first; if it fails, phpwcms falls back to mPDF when `enable_pdf = 1`. Leave empty. |
-| `[PDF_SETTINGS]…[/PDF_SETTINGS]` in `template/inc_default/pdf.tmpl` | INI options: `PDF_file_prefix`, `PDF_font_size`, `PDF_page_format` (default `A4`), `PDF_orientation` (`P` or `L`). |
+| `[PDF_SETTINGS]…[/PDF_SETTINGS]` in `template/sets/legacy/tmpl/pdf.tmpl` | INI options: `PDF_file_prefix`, `PDF_font_size`, `PDF_page_format` (default `A4`), `PDF_orientation` (`P` or `L`). |
 
 mPDF uses `<storage_path>/tmp/mpdf` (mode `0700`) as its private temp directory and streams the PDF from memory with `Content-Disposition: inline`; no PDF file is served from a public URL. Remote assets referenced by the page are fetched through an SSRF-guarded client (same-origin, public IP pinning, no redirects).
 
