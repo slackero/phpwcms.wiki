@@ -26,6 +26,10 @@ template/sets/bootstrap-5/
   js/                     # set-local JS
   img/                    # set-local images
   vendor/                 # bundled framework files and licenses
+  module/                 # optional module template overrides
+    shop/en.html
+    calendar/calendar.tmpl
+    glossary/default/default.tmpl
 ```
 
 `tmpl/` contains the fallback names already used by renderers (`images.tmpl`, `article_summary.tmpl`, `news.tmpl`, `filelist.tmpl`, …). Selectable content part templates stay in `template/inc_cntpart/<type>/`.
@@ -68,6 +72,8 @@ Each content part renderer uses this chain:
 
 Print, PDF and newsletter wrapper templates (`print.tmpl`, `pdf.tmpl`, `subscribe.tmpl`, `unsubscribe.tmpl`) stay on `template/inc_default/`.
 
+Modules follow the same idea: an explicitly selected module template wins, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` fallback. Wired modules: Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`).
+
 ## Config, assets and `{SET}`
 
 `$template_default` precedence:
@@ -87,4 +93,4 @@ Migration note: a template that still includes Bootstrap or Bootstrap Icons manu
 
 ## Access protection
 
-The shipped web server rules (`.htaccess`, `_.htaccess`, `nginx.conf`, `web.config`) block `template/sets/<slug>/tmpl/` and PHP execution under `template/`. The `css/`, `js/`, `img/` and `vendor/` directories stay publicly readable.
+The shipped web server rules (`.htaccess`, `_.htaccess`, `nginx.conf`, `web.config`) block `template/sets/<slug>/tmpl/`, `template/sets/<slug>/module/` and PHP execution under `template/`. The `css/`, `js/`, `img/` and `vendor/` directories stay publicly readable.
