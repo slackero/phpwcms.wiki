@@ -30,7 +30,15 @@ template/sets/bootstrap-5/
     shop/en.html
     calendar/calendar.tmpl
     glossary/default/default.tmpl
+  custom/                 # optional set overlay (shipped examples/extras)
+    template_default.php
+    tmpl/<name>.tmpl
+    cntpart/<type>/<file>.tmpl
+    settings/template_default/<file>.php
+    module/<module>/<file>
 ```
+
+Set overlay resolution: `custom/` beats the set base for `tmpl/`, `module/` and `settings/template_default/`; set-provided selectable examples live under `custom/cntpart/`. Site `template/inc_cntpart/` and `template/inc_settings/template_default/` win over set files, so user customizations stay outside sets and survive set updates.
 
 `tmpl/` contains the fallback names already used by renderers (`images.tmpl`, `article_summary.tmpl`, `news.tmpl`, `filelist.tmpl`, …). Selectable content part templates stay in `template/inc_cntpart/<type>/`.
 
@@ -65,14 +73,15 @@ return [
 
 Each content part renderer uses this chain:
 
-1. Explicit content part template (`template/inc_cntpart/<type>/<name>.tmpl`).
-2. Active set fallback (`template/sets/<set>/tmpl/<name>.tmpl`).
-3. Legacy set fallback (`template/sets/legacy/tmpl/<name>.tmpl`).
-4. Hard-coded renderer fallback.
+1. Site content part template (`template/inc_cntpart/<type>/<name>.tmpl`).
+2. Active set custom content part template (`template/sets/<set>/custom/cntpart/<type>/<name>.tmpl`).
+3. Active set fallback (`template/sets/<set>/custom/tmpl/<name>.tmpl`, then `template/sets/<set>/tmpl/<name>.tmpl`).
+4. Legacy set fallback (`template/sets/legacy/custom/tmpl/<name>.tmpl`, then `template/sets/legacy/tmpl/<name>.tmpl`).
+5. Hard-coded renderer fallback.
 
 Print, PDF and newsletter wrapper templates (`print.tmpl`, `pdf.tmpl`, `subscribe.tmpl`, `unsubscribe.tmpl`) are resolved through the active set and legacy set fallback too.
 
-Modules follow the same idea: an explicitly selected module template wins, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` fallback. Wired modules: Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). Shop set overrides under `module/shop/` must keep the same `CONFIG` section as the module template they replace, because the backend shop settings read `CONFIG` from the module `template/` directory.
+Modules follow the same idea: an explicitly selected module template wins, then `template/sets/<set>/custom/module/<module>/<name>`, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` fallback. Wired modules: Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). Shop set overrides under `module/shop/` must keep the same `CONFIG` section as the module template they replace, because the backend shop settings read `CONFIG` from the module `template/` directory.
 
 ## Config, assets and `{SET}`
 
