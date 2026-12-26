@@ -38,7 +38,7 @@ template/sets/bootstrap-5/
     module/<module>/<file>
 ```
 
-Set overlay resolution: `custom/` beats the set base for `tmpl/`, `module/` and `settings/template_default/`; set-provided selectable examples live under `custom/cntpart/`. Site `template/inc_cntpart/` and `template/inc_settings/template_default/` win over set files, so user customizations stay outside sets and survive set updates.
+Set overlay resolution: `custom/` beats the set base for `tmpl/`, `module/` and `settings/template_default/`; set-provided selectable examples live under `custom/cntpart/`. Site `template/inc_cntpart/` and `template/inc_settings/template_default/` win over set files, so user customizations stay outside sets and survive set updates. Backend choices from sets are qualified as `<set>:<file>` so the selected set is explicit.
 
 `tmpl/` contains the fallback names already used by renderers (`images.tmpl`, `article_summary.tmpl`, `news.tmpl`, `filelist.tmpl`, …). Selectable content part templates stay in `template/inc_cntpart/<type>/`.
 
