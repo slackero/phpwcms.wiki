@@ -72,7 +72,7 @@ Each content part renderer uses this chain:
 
 Print, PDF and newsletter wrapper templates (`print.tmpl`, `pdf.tmpl`, `subscribe.tmpl`, `unsubscribe.tmpl`) stay on `template/inc_default/`.
 
-Modules follow the same idea: an explicitly selected module template wins, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` fallback. Wired modules: Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`).
+Modules follow the same idea: an explicitly selected module template wins, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` fallback. Wired modules: Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). Shop set overrides under `module/shop/` must keep the same `CONFIG` section as the module template they replace, because the backend shop settings read `CONFIG` from the module `template/` directory.
 
 ## Config, assets and `{SET}`
 
