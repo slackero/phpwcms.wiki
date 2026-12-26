@@ -56,7 +56,7 @@ return [
 ];
 ```
 
-- `label` is required; optional `label_key` names a backend `$BL` key used for the localized selector label; `description` and `default` are optional.
+- `label` is required; optional `labels` maps locales to translated selector labels inside the set definition (backend language, base-language fallback, then `label`); `description` and `default` are optional.
 - `css` and `js` list set-relative paths to existing files. External URLs, absolute paths, traversal and other extensions are rejected; invalid or missing entries are skipped and logged once per request.
 - `legacy` is a physical set in `template/sets/legacy/` with the same `tmpl/` contract and no assets. `template/inc_default/` remains only for the backend dashboard template `startup.php` and as a transition fallback for customized old copies.
 - Sets must not reference `template/lib/` or a CDN; bundle required files under `vendor/` with their licenses.
