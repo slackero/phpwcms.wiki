@@ -76,7 +76,7 @@ Each content part renderer uses this chain:
 1. Site content part template (`template/inc_cntpart/<type>/<name>.tmpl`).
 2. Active set custom content part template (`template/sets/<set>/custom/cntpart/<type>/<name>.tmpl`).
 3. Active set fallback (`template/sets/<set>/custom/tmpl/<name>.tmpl`, then `template/sets/<set>/tmpl/<name>.tmpl`).
-4. Legacy set fallback (`template/sets/legacy/custom/tmpl/<name>.tmpl`, then `template/sets/legacy/tmpl/<name>.tmpl`).
+4. Legacy set fallback (`template/sets/legacy/custom/tmpl/<name>.tmpl`, then old `template/inc_default/`, then `template/sets/legacy/tmpl/<name>.tmpl`).
 5. Hard-coded renderer fallback.
 
 Print, PDF and newsletter wrapper templates (`print.tmpl`, `pdf.tmpl`, `subscribe.tmpl`, `unsubscribe.tmpl`) are resolved through the active set and legacy set fallback too.
@@ -106,4 +106,4 @@ Existing template rows without `set` resolve to `legacy`; no database revision i
 
 ## Access protection
 
-The shipped web server rules (`.htaccess`, `_.htaccess`, `nginx.conf`, `web.config`) block `template/sets/<slug>/tmpl/`, `template/sets/<slug>/module/` and PHP execution under `template/`. The `css/`, `js/`, `img/` and `vendor/` directories stay publicly readable.
+The shipped web server rules (`.htaccess`, `_.htaccess`, `nginx.conf`, `web.config`) block `template/sets/<slug>/tmpl/`, `template/sets/<slug>/module/`, `template/sets/<slug>/custom/` and PHP execution under `template/`. The `css/`, `js/`, `img/` and `vendor/` directories stay publicly readable.
