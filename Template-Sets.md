@@ -100,6 +100,10 @@ The selected set's assets are emitted into `<head>` before template CSS, in mani
 
 Migration note: a template that still includes Bootstrap or Bootstrap Icons manually in its `htmlhead` gets duplicate assets after selecting `bootstrap-5`; remove those manual links or stay on `legacy`. Explicit legacy content part templates relying on old `$template_default` class values can also change appearance; use a template or category `overwrite` file for individual overrides.
 
+## Upgrading
+
+Existing template rows without `set` resolve to `legacy`; no database revision is needed. When legacy templates move from `template/inc_default/*.tmpl` to `template/sets/legacy/tmpl/`, the in-app updater and `setup/upgrade.php` preserve customized old files by copying modified files to `template/sets/legacy/custom/tmpl/<name>.tmpl`; unmodified files are removed. Site customizations in `template/inc_cntpart/` and `template/inc_settings/template_default/` stay in place and win over set files. For manual upgrades, copy customized old `inc_default` templates to `template/sets/legacy/custom/tmpl/` yourself.
+
 ## Access protection
 
 The shipped web server rules (`.htaccess`, `_.htaccess`, `nginx.conf`, `web.config`) block `template/sets/<slug>/tmpl/`, `template/sets/<slug>/module/` and PHP execution under `template/`. The `css/`, `js/`, `img/` and `vendor/` directories stay publicly readable.
