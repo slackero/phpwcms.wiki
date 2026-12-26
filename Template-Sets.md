@@ -40,7 +40,7 @@ template/sets/bootstrap-5/
 
 Set overlay resolution: `custom/` beats the set base for `tmpl/`, `module/` and `settings/template_default/`; set-provided selectable examples live under `custom/cntpart/`. Site `template/inc_cntpart/` and `template/inc_settings/template_default/` win over set files, so user customizations stay outside sets and survive set updates. Backend choices from sets are qualified as `<set>:<file>` so the selected set is explicit.
 
-`tmpl/` contains the fallback names already used by renderers (`images.tmpl`, `article_summary.tmpl`, `news.tmpl`, `filelist.tmpl`, …). Selectable content part templates stay in `template/inc_cntpart/<type>/`.
+`tmpl/` contains the fallback names already used by renderers (`images.tmpl`, `article_summary.tmpl`, `news.tmpl`, `filelist.tmpl`, …). Selectable content part templates live in site `template/inc_cntpart/<type>/` and set `custom/cntpart/<type>/`; backend choices from sets are qualified `<set>:<file>`.
 
 ### Manifest
 
@@ -81,14 +81,14 @@ Each content part renderer uses this chain:
 
 Print, PDF and newsletter wrapper templates (`print.tmpl`, `pdf.tmpl`, `subscribe.tmpl`, `unsubscribe.tmpl`) are resolved through the active set and legacy set fallback too.
 
-Modules follow the same idea: an explicitly selected module template wins, then `template/sets/<set>/custom/module/<module>/<name>`, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` fallback. Wired modules: Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). Shop set overrides under `module/shop/` must keep the same `CONFIG` section as the module template they replace, because the backend shop settings read `CONFIG` from the module `template/` directory.
+Modules follow the same idea: an explicitly selected module template wins, then `template/sets/<set>/custom/module/<module>/<name>`, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` fallback. Wired modules: Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). Shop set overrides under `custom/module/shop/` or `module/shop/` must keep the same `CONFIG` section as the module template they replace, because the backend shop settings read `CONFIG` from the module `template/` directory.
 
 ## Config, assets and `{SET}`
 
 `$template_default` precedence:
 
 1. `include/config/conf.template_default.inc.php`
-2. Active set's `template_default.php` (loaded in top-level scope)
+2. Active set's `template_default.php`, then its `custom/template_default.php` (loaded in top-level scope)
 3. Layout template `overwrite`
 4. Structure level `acat_overwrite`
 
