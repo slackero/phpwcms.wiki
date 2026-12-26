@@ -84,7 +84,7 @@ Every standard content part type consists of a small set of files numbered by it
 
 A type without one of these files falls back to the `cnt0.*` variants.
 
-Where a content part supports templates, the renderer resolves them in this order: the template selected in the dialog from `template/inc_cntpart/<type>/<name>.tmpl` or the active set's `custom/cntpart/<type>/`, then the active set fallback from `template/sets/<set>/tmpl/<name>.tmpl`, then the legacy set fallback from `template/sets/legacy/tmpl/<name>.tmpl`, then a built-in skeleton in the renderer.
+Where a content part supports templates, the renderer resolves them in this order: the template selected in the dialog from `template/inc_cntpart/<type>/<name>.tmpl` or the active set's `custom/cntpart/<type>/`, then the active set fallback from `template/sets/<set>/custom/tmpl/<name>.tmpl`, then `template/sets/<set>/tmpl/<name>.tmpl`, then the legacy set fallback from `template/sets/legacy/custom/tmpl/<name>.tmpl`, then `template/sets/legacy/tmpl/<name>.tmpl`, then a built-in skeleton in the renderer.
 
 ## Related documentation
 
