@@ -58,7 +58,7 @@ return [
 
 - `label` is required; `description` and `default` are optional.
 - `css` and `js` list set-relative paths to existing files. External URLs, absolute paths, traversal and other extensions are rejected; invalid or missing entries are skipped and logged once per request.
-- `legacy` is a built-in virtual set mapped to `template/inc_default/` and has no directory or assets.
+- `legacy` is a physical set in `template/sets/legacy/` with the same `tmpl/` contract and no assets. `template/inc_default/` remains only for the backend dashboard template `startup.php` and as a transition fallback for customized old copies.
 - Sets must not reference `template/lib/` or a CDN; bundle required files under `vendor/` with their licenses.
 
 ### Fallback resolution
@@ -67,10 +67,10 @@ Each content part renderer uses this chain:
 
 1. Explicit content part template (`template/inc_cntpart/<type>/<name>.tmpl`).
 2. Active set fallback (`template/sets/<set>/tmpl/<name>.tmpl`).
-3. Legacy fallback (`template/inc_default/<name>.tmpl`).
+3. Legacy set fallback (`template/sets/legacy/tmpl/<name>.tmpl`).
 4. Hard-coded renderer fallback.
 
-Print, PDF and newsletter wrapper templates (`print.tmpl`, `pdf.tmpl`, `subscribe.tmpl`, `unsubscribe.tmpl`) stay on `template/inc_default/`.
+Print, PDF and newsletter wrapper templates (`print.tmpl`, `pdf.tmpl`, `subscribe.tmpl`, `unsubscribe.tmpl`) are resolved through the active set and legacy set fallback too.
 
 Modules follow the same idea: an explicitly selected module template wins, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` fallback. Wired modules: Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). Shop set overrides under `module/shop/` must keep the same `CONFIG` section as the module template they replace, because the backend shop settings read `CONFIG` from the module `template/` directory.
 
