@@ -1,0 +1,90 @@
+# Template sets
+
+A **template set** packages everything one CSS framework needs to act as the default frontend markup: fallback templates, `$template_default` overrides and the framework's own CSS, JS and vendor assets. A layout template selects one set in the backend; explicit content part templates still win, so a set only controls the fallback path and the template-wide defaults.
+
+Reference docs: [Template system](https://github.com/slackero/phpwcms/blob/v2-dev/docs/templates/template-system.md), [Template editor](https://github.com/slackero/phpwcms/blob/v2-dev/docs/templates/template-editor.md), [Default templates](https://github.com/slackero/phpwcms/blob/v2-dev/docs/templates/default-templates.md), [Assets and libs](https://github.com/slackero/phpwcms/blob/v2-dev/docs/templates/assets-and-libs.md).
+
+## Select a set
+
+In **Admin → Templates** (`p=11`) choose **Template set** and save the template. The slug is stored in `template_var['set']` (form field `template_set`).
+
+- Existing template rows without a value resolve to `legacy`.
+- Fresh installations seed `bootstrap-5`.
+- The selected set applies to the whole layout template, including explicit content part templates and print/PDF output.
+- A template or structure-level `overwrite` file still overrides individual `$template_default` keys.
+
+## Directory contract
+
+Sets are self-contained directories under `template/sets/<slug>/`:
+
+```text
+template/sets/bootstrap-5/
+  set.php                 # manifest: label, CSS/JS assets, default flag
+  template_default.php    # optional $template_default overrides
+  tmpl/                   # fallback templates (<type>.tmpl names)
+  css/                    # set-local CSS
+  js/                     # set-local JS
+  img/                    # set-local images
+  vendor/                 # bundled framework files and licenses
+```
+
+`tmpl/` contains the fallback names already used by renderers (`images.tmpl`, `article_summary.tmpl`, `news.tmpl`, `filelist.tmpl`, …). Selectable content part templates stay in `template/inc_cntpart/<type>/`.
+
+### Manifest
+
+`set.php` returns an array and has no side effects:
+
+```php
+<?php
+
+return [
+    'label' => 'Bootstrap 5',
+    'description' => 'Bootstrap 5.3 fallback templates',
+    'css' => [
+        'vendor/bootstrap/bootstrap.min.css',
+        'vendor/bootstrap-icons/bootstrap-icons.min.css',
+        'css/set.css',
+    ],
+    'js' => [
+        'vendor/bootstrap/bootstrap.bundle.min.js',
+    ],
+    'default' => true,
+];
+```
+
+- `label` is required; `description` and `default` are optional.
+- `css` and `js` list set-relative paths to existing files. External URLs, absolute paths, traversal and other extensions are rejected; invalid or missing entries are skipped and logged once per request.
+- `legacy` is a built-in virtual set mapped to `template/inc_default/` and has no directory or assets.
+- Sets must not reference `template/lib/` or a CDN; bundle required files under `vendor/` with their licenses.
+
+### Fallback resolution
+
+Each content part renderer uses this chain:
+
+1. Explicit content part template (`template/inc_cntpart/<type>/<name>.tmpl`).
+2. Active set fallback (`template/sets/<set>/tmpl/<name>.tmpl`).
+3. Legacy fallback (`template/inc_default/<name>.tmpl`).
+4. Hard-coded renderer fallback.
+
+Print, PDF and newsletter wrapper templates (`print.tmpl`, `pdf.tmpl`, `subscribe.tmpl`, `unsubscribe.tmpl`) stay on `template/inc_default/`.
+
+## Config, assets and `{SET}`
+
+`$template_default` precedence:
+
+1. `include/config/conf.template_default.inc.php`
+2. Active set's `template_default.php` (loaded in top-level scope)
+3. Layout template `overwrite`
+4. Structure level `acat_overwrite`
+
+The selected set's assets are emitted into `<head>` before template CSS, in manifest order (`css` then `js`), and stay in `<head>` even when `js_in_body` is enabled. Templates can reference set-local files with `{SET}`, which resolves to `TEMPLATE_PATH . 'sets/<slug>/'`; for `legacy` it resolves to an empty string.
+
+## Shipped Bootstrap 5 set
+
+`template/sets/bootstrap-5/` bundles Bootstrap 5.3 and Bootstrap Icons under `vendor/` with their licenses, supplies Bootstrap 5 `classes`, `attributes`, `search_highlight` and `settings.form_field_markup` defaults, and provides fallback templates plus baseline styling in `css/set.css` for legacy fallback classes.
+
+Migration note: a template that still includes Bootstrap or Bootstrap Icons manually in its `htmlhead` gets duplicate assets after selecting `bootstrap-5`; remove those manual links or stay on `legacy`. Explicit legacy content part templates relying on old `$template_default` class values can also change appearance; use a template or category `overwrite` file for individual overrides.
+
+## Access protection
+
+The shipped web server rules (`.htaccess`, `_.htaccess`, `nginx.conf`, `web.config`) block `template/sets/<slug>/tmpl/` and PHP execution under `template/`. The `css/`, `js/`, `img/` and `vendor/` directories stay publicly readable.

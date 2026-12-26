@@ -11,6 +11,7 @@
 * [[Cannot redeclare boolval() with PHP5.5]]
 * [[WYSIWYG images empty]]
 * [[PDF export]]
+* [[Template sets]]
 
 **Documentation (2.x)**
 

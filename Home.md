@@ -12,6 +12,7 @@ phpwcms is a fast, flexible and developer-friendly open source CMS and CMS frame
 * **PHP requirements** — [`docs/requirements`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/requirements/index.md)
 * **Installing and updating** — [`docs/installation`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/installation/updating.md)
 * **Optional PDF export** — [[PDF export]] (mPDF addon, `?print=2`) and [`docs/frontend/page-rendering.md`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/frontend/page-rendering.md)
+* **Template sets** — [[Template sets]] (self-contained fallback templates and framework assets per layout template) and [`docs/templates/template-system.md`](https://github.com/slackero/phpwcms/blob/v2-dev/docs/templates/template-system.md)
 
 ### Documentation (phpwcms 2.x)
 
@@ -91,6 +92,7 @@ These pages apply to current phpwcms releases:
 * [[Updating PHP]] — supported PHP versions per branch, and what to watch when moving an installation to a newer PHP
 * [[Reserved aliases]] — alias names phpwcms blocks, how a collision is renamed per target type, and how to extend the list
 * [[Content Parts]] — content part IDs and backend labels, how the part stack renders, with a link to the reference page of every type
+* [[Template sets]] — self-contained fallback templates, `$template_default` overrides and framework assets selected per layout template
 * [[CKEditor Configuration]] — adjusting the legacy CKEditor 4 backend editor; phpwcms 2.x ships TinyMCE 8 as the default editor
 
 These pages only describe phpwcms 1.x and are kept for legacy installations:
